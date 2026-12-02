@@ -65,8 +65,3 @@ Menu:
 
 Isi token bot di /root/ssh-bot/.env lalu jalankan service ssh-bot. Perintah /create <username> <password> <hari> [down] [up].
 
-## Catatan
-
-- File config, database, dan token TIDAK ikut di-push (lihat .gitignore).
-- Ganti domain lewat menu opsi 11. Sertifikat Let’s Encrypt diterbitkan otomatis bila DNS sudah mengarah ke IP VPS.
-- Counter pemakaian bandwidth ter-reset saat reboot atau saat aturan iptables di-flush.
