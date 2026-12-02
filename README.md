@@ -1,6 +1,6 @@
 # SSH VPN SCRIPT VPS
 
-Script SSH Manager untuk VPS Ubuntu 24.04. Kelola akun SSH, limit bandwidth, Dropbear, Squid, OpenVPN, WebSocket proxy + stunnel TLS, V2Ray VMess/VLESS, WireGuard, dan bot Telegram dari satu menu.
+Script SSH-VPN untuk VPS Ubuntu 24.04. Kelola akun SSH, limit bandwidth, Dropbear, Squid, OpenVPN, WebSocket proxy + stunnel TLS, V2Ray VMess/VLESS, WireGuard, dan bot Telegram dari satu menu.
 
 ## Fitur
 
@@ -16,21 +16,22 @@ Script SSH Manager untuk VPS Ubuntu 24.04. Kelola akun SSH, limit bandwidth, Dro
 - Status layanan dan daftar akun online.
 
 ## Persyaratan
-
+- Jangan pakai NAT vps
 - VPS Ubuntu 24.04 (fresh), akses root.
 - Domain yang sudah mengarah (A record) ke IP VPS.
 - Port yang dipakai: 22, 80, 109, 443, 1194, 3128, 8080, 8443, 51820.
 
-## Cara Pasang (sekali jalan)
+## Cara Pasang
 
 Jalankan sebagai root:
 
 bash <(curl -sSL https://raw.githubusercontent.com/RizkyXLoli/SSH-VPN-SCRIPT-VPS/main/setup.sh)
 
-Installer akan memasang semua dependensi, menyalin file, membuat service, dan meminta domain Anda. Jangan jalankan dua kali di server yang sama bila layanan sudah berjalan.
+
 
 ## Cara Pakai
-
+Untuk saat ini Script belum bisa langsung terbuka saat login VPS, Next update aja
+Tapi SSH-VPN akan tetap berjalan walau logout VPS 
 Jalankan menu:
 
 bash /root/ssh-manager/menu.sh
@@ -49,7 +50,7 @@ Menu:
 11. Pointing Domain
 
 ## Layanan dan Port
-
+ "PORT YANG WAJIB TERBUKA DI VPS MU"
 - SSH: 22
 - Dropbear: 109
 - Stunnel: 443
@@ -59,9 +60,8 @@ Menu:
 - OpenVPN: 1194
 - V2Ray: 8443 (VMess /vmess, VLESS /vless)
 - WireGuard: 51820 UDP
-- ttyd: 7681
 
 ## Bot Telegram
-
+Untuk saat ini Menu bot nya masih berantakan, next update ajalah
 Isi token bot di /root/ssh-bot/.env lalu jalankan service ssh-bot. Perintah /create <username> <password> <hari> [down] [up].
 
