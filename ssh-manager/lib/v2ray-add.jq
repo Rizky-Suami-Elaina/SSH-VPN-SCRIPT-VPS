@@ -1,0 +1,1 @@
+.inbounds[0].settings.clients += [{"id": $id, "alterId": 0}] | .inbounds[1].settings.clients += [{"id": $id}]

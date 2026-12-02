@@ -1,0 +1,1 @@
+.inbounds[0].settings.clients |= map(select(.id != $id)) | .inbounds[1].settings.clients |= map(select(.id != $id))

@@ -1,0 +1,13 @@
+{
+  "name": "ssh-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot Telegram SSH Manager",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "grammy": "^1.0.0"
+  }
+}

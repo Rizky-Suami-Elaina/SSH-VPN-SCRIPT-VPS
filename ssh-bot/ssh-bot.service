@@ -1,0 +1,15 @@
+[Unit]
+Description=Bot Telegram SSH Manager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/ssh-bot
+ExecStart=/usr/bin/node /root/ssh-bot/bot.js
+Restart=always
+RestartSec=5
+EnvironmentFile=/root/ssh-bot/.env
+
+[Install]
+WantedBy=multi-user.target
