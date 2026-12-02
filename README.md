@@ -11,7 +11,7 @@ Script SSH Manager untuk VPS Ubuntu 24.04. Kelola akun SSH, limit bandwidth, Dro
 - WebSocket proxy + stunnel TLS (port 443).
 - V2Ray VMess dan VLESS lewat WebSocket + TLS (port 8443).
 - WireGuard (UDP 51820) dengan QR code.
-- Pointing Domain: ganti domain, cek DNS, terbitkan sertifikat Lets Encrypt.
+- Pointing Domain: ganti domain, cek DNS, terbitkan sertifikat Let’s Encrypt.
 - Bot Telegram untuk membuat akun dari Telegram.
 - Status layanan dan daftar akun online.
 
@@ -68,5 +68,5 @@ Isi token bot di /root/ssh-bot/.env lalu jalankan service ssh-bot. Perintah /cre
 ## Catatan
 
 - File config, database, dan token TIDAK ikut di-push (lihat .gitignore).
-- Ganti domain lewat menu opsi 11. Sertifikat Lets Encrypt diterbitkan otomatis bila DNS sudah mengarah ke IP VPS.
+- Ganti domain lewat menu opsi 11. Sertifikat Let’s Encrypt diterbitkan otomatis bila DNS sudah mengarah ke IP VPS.
 - Counter pemakaian bandwidth ter-reset saat reboot atau saat aturan iptables di-flush.
