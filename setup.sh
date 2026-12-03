@@ -17,7 +17,7 @@ exit 1
 fi
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
-apt-get install -y openssh-server dropbear squid openvpn stunnel4 nginx wireguard-tools qrencode certbot jq uuid-runtime sshpass curl git nodejs npm python3 iptables iproute2 net-tools cron
+apt-get install -y openssh-server dropbear squid openvpn stunnel4 nginx wireguard-tools qrencode certbot jq uuid-runtime sshpass curl git nodejs npm python3 iptables iproute2 net-tools speedtest-cli cron
 bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)
 if [ ! -d /root/ssh-manager-src ]; then
 git clone https://github.com/RizkyXLoli/SSH-VPN-SCRIPT-VPS.git /root/ssh-manager-src
@@ -27,9 +27,10 @@ cp -r /root/ssh-manager-src/ssh-bot /root/ssh-bot
 cp /root/ssh-manager-src/ws-ssh-proxy.py /root/ws-ssh-proxy.py
 chmod +x /root/ssh-manager/menu.sh /root/ssh-manager/lib/*.sh
 mkdir -p /root/ssh-manager/state
-touch /root/ssh-manager/users.db /root/ssh-manager/bw.db /root/ssh-manager/v2ray.db /root/ssh-manager/wg.db
+touch /root/ssh-manager/users.db /root/ssh-manager/bw.db /root/ssh-manager/bw-auto.db /root/ssh-manager/v2ray.db /root/ssh-manager/wg.db
 echo "DOMAIN=$DOMAIN" > /root/ssh-manager/config
 echo "max_login=2" >> /root/ssh-manager/config
+echo "AUTOSTART=1" >> /root/ssh-manager/config
 mkdir -p /etc/wireguard
 chmod 700 /etc/wireguard
 if [ ! -f /etc/wireguard/server_private.key ]; then
@@ -110,6 +111,15 @@ echo "Isi token bot di /root/ssh-bot/.env lalu jalankan: systemctl start ssh-bot
 mkdir -p /var/www/html
 certbot certonly --webroot -w /var/www/html -d "$DOMAIN" --non-interactive --agree-tos --register-unsafely-without-email || echo "Certbot gagal. Pastikan DNS domain mengarah ke IP VPS ini, lalu jalankan menu opsi 11 Pointing Domain."
 echo "Instalasi selesai."
+if ! grep -q "SSH_MENU_STARTED" /root/.bashrc 2>/dev/null; then
+cat >> /root/.bashrc <<'HOOK'
+if [[ $- == *i* && $EUID -eq 0 && -z "$SSH_MENU_STARTED" ]]; then
+export SSH_MENU_STARTED=1
+A=$(grep -E "^AUTOSTART=" /root/ssh-manager/config 2>/dev/null | cut -d= -f2)
+if [ -x /root/ssh-manager/menu.sh ] && [ "$A" != "0" ]; then /root/ssh-manager/menu.sh; fi
+fi
+HOOK
+fi
 echo "Domain: $DOMAIN"
 echo "Jalankan menu: bash /root/ssh-manager/menu.sh"
 echo "Lengkapi bot Telegram dengan mengisi token di /root/ssh-bot/.env"

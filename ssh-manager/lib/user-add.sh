@@ -16,5 +16,6 @@ if [ "$(passwd -S "$USER_NAME" | awk '{print $2}')" != "P" ]; then userdel -r "$
 touch "$DB"
 sed -i "/^$USER_NAME:/d" "$DB"
 echo "$USER_NAME:$EXP:$(date +%Y-%m-%d)" >> "$DB"
+"$BASE/lib/bw-auto.sh" >/dev/null 2>&1 || true
 echo "Akun dibuat: $USER_NAME, berlaku sampai $EXP"
 exit 0

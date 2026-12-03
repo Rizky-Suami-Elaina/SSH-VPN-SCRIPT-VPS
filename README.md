@@ -1,19 +1,22 @@
 # SSH VPN SCRIPT VPS
 
-Script SSH-VPN untuk VPS Ubuntu 24.04. Kelola akun SSH, limit bandwidth, Dropbear, Squid, OpenVPN, WebSocket proxy + stunnel TLS, V2Ray VMess/VLESS, WireGuard, dan bot Telegram dari satu menu.
+Script SSH-VPN untuk VPS Ubuntu 24.04. Kelola akun SSH, limit bandwidth, Dropbear, Squid, OpenVPN, WebSocket proxy + stunnel TLS, V2Ray VMess/VLESS, WireGuard, pembagian bandwidth otomatis, dan bot Telegram dari satu menu.
 
 ## Fitur
 
 - Akun SSH: buat, hapus, daftar akun, masa aktif, dan batas multi-login.
+- Perbaikan opsi 6: mengatur batas multi-login kini hanya mengubah baris max_login di config, tanpa menghapus pengaturan lain (domain, autostart, total bandwidth).
 - Limit bandwidth per akun (download/upload Mbps) memakai tc + iptables.
+- Pembagian bandwidth otomatis: total bandwidth server (TOTAL_BW_Mbps) dibagi rata ke akun tanpa limit manual, minimal 1 Mbps; akun dengan limit manual tetap memakai limitnya. Total bisa diukur otomatis dengan speedtest-cli atau diisi manual lewat menu 13.
 - Pemakaian bandwidth per akun dan total traffic eth0.
-- Dropbear, Squid, OpenVPN.
+- Dropbear, Squid, OpenVPN. Limit bandwidth kini juga berlaku untuk sesi Dropbear (port 109) lewat penandaan paket per pengguna.
 - WebSocket proxy + stunnel TLS (port 443).
 - V2Ray VMess dan VLESS lewat WebSocket + TLS (port 8443).
 - WireGuard (UDP 51820) dengan QR code.
 - Pointing Domain: ganti domain, cek DNS, terbitkan sertifikat Let’s Encrypt.
-- Bot Telegram untuk membuat akun dari Telegram.
+- Bot Telegram bermenu tombol untuk mengelola akun dari Telegram.
 - Status layanan dan daftar akun online.
+- Auto-menu saat login (menu 12): menu SSH Manager tampil otomatis setiap login SSH bila diaktifkan.
 
 ## Persyaratan
 - Jangan pakai NAT vps
@@ -30,7 +33,6 @@ bash <(curl -sSL https://raw.githubusercontent.com/RizkyXLoli/SSH-VPN-SCRIPT-VPS
 
 
 ## Cara Pakai
-Untuk saat ini Script belum bisa langsung terbuka saat login VPS, Next update aja
 Tapi SSH-VPN akan tetap berjalan walau logout VPS 
 Jalankan menu:
 
@@ -48,6 +50,8 @@ Menu:
 9. Keluar
 10. V2Ray / VMess / WireGuard
 11. Pointing Domain
+12. Auto-Menu saat Login
+13. Total Bandwidth Server
 
 ## Layanan dan Port
  "PORT YANG WAJIB TERBUKA DI VPS MU"
@@ -62,6 +66,12 @@ Menu:
 - WireGuard: 51820 UDP
 
 ## Bot Telegram
-Untuk saat ini Menu bot nya masih berantakan, next update ajalah
-Isi token bot di /root/ssh-bot/.env lalu jalankan service ssh-bot. Perintah /create <username> <password> <hari> [down] [up].
 
+Isi token bot di /root/ssh-bot/.env lalu jalankan service ssh-bot. Kirim /start atau /menu di Telegram untuk membuka menu tombol: Buat Akun, Daftar Akun, Hapus Akun, Bandwidth, Lihat Bandwidth, Multi-Login, V2Ray / WG, Pointing Domain, Auto-Menu, Total Bandwidth, Bot Telegram, dan Status. Tes bot (mock) ada di ssh-bot/test-bot.mock.js.
+
+## Catatan
+
+- File config, database, dan token TIDAK ikut di-push (lihat .gitignore).
+- Ganti domain lewat menu opsi 11. Sertifikat Let’s Encrypt diterbitkan otomatis bila DNS sudah mengarah ke IP VPS.
+- Counter pemakaian bandwidth ter-reset saat reboot atau saat aturan iptables di-flush.
+- Total bandwidth (TOTAL_BW_Mbps) tersimpan di config; ukur otomatis dengan speedtest-cli lewat menu 13 atau isi manual bila speedtest gagal.

@@ -15,6 +15,42 @@ gagal() {
 printf "%sGAGAL: %s%s\n" "$CR" "$1" "$C0"
 read -r -p "$TEKAN"
 }
+menu_autostart() {
+  while true; do
+    ST=$(grep -E '^AUTOSTART=' "$BASE/config" 2>/dev/null | cut -d= -f2)
+    [ "$ST" = "0" ] && STATUS="MATI" || STATUS="AKTIF"
+    echo "=== Auto-Menu saat Login ==="
+    echo "Status saat ini: $STATUS"
+    echo "  1) Aktifkan"
+    echo "  2) Matikan"
+    echo "  0) Kembali"
+    read -p "Pilih [0-2]: " A
+    case $A in
+      1) sed -i '/^AUTOSTART=/d' "$BASE/config"; echo "AUTOSTART=1" >> "$BASE/config"; echo "Auto-menu diaktifkan." ;;
+      2) sed -i '/^AUTOSTART=/d' "$BASE/config"; echo "AUTOSTART=0" >> "$BASE/config"; echo "Auto-menu dimatikan." ;;
+      0) return ;;
+      *) echo "Pilihan tidak valid." ;;
+    esac
+  done
+}
+menu_total_bw() {
+  while true; do
+    TOT=$(grep -E '^TOTAL_BW_Mbps=' "$BASE/config" 2>/dev/null | cut -d= -f2)
+    [ -z "$TOT" ] && TOT="(belum diatur)"
+    echo "=== Total Bandwidth Server ==="
+    echo "Total saat ini: $TOT Mbps"
+    echo "  1) Ukur otomatis (speedtest-cli)"
+    echo "  2) Isi manual"
+    echo "  0) Kembali"
+    read -p "Pilih [0-2]: " A
+    case $A in
+      1) "$BASE/lib/bw-auto.sh" --measure ;;
+      2) read -p "Total bandwidth (Mbps): " T; "$BASE/lib/bw-auto.sh" --set-total "$T" ;;
+      0) return ;;
+      *) echo "Pilihan tidak valid." ;;
+    esac
+  done
+}
 while true; do
 printf "\033[2J\033[H"
 printf "%s╔%s╗%s\n" "$CC" "$GB" "$C0"
@@ -33,9 +69,11 @@ printf "  %s8)%s  Pasang bot Telegram\n" "$CY" "$C0"
 printf "  %s9)%s  Keluar\n" "$CY" "$C0"
 printf " %s10)%s V2Ray / VMess / WireGuard\n" "$CY" "$C0"
 printf " %s11)%s Pointing Domain\n" "$CY" "$C0"
+printf " %s12)%s Auto-Menu saat Login\n" "$CY" "$C0"
+printf " %s13)%s Total Bandwidth Server\n" "$CY" "$C0"
 printf "%s%s%s\n" "$CB" "$GD" "$C0"
 printf "%sCatatan: username huruf besar/kecil dibedakan saat login SSH.%s\n" "$CC" "$C0"
-if ! read -r -p "$(printf "%sPilih [1-11]: %s" "$CC" "$C0")" PILIH; then
+if ! read -r -p "$(printf "%sPilih [1-13]: %s" "$CC" "$C0")" PILIH; then
   printf "\n"
   exit 0
 fi
@@ -177,7 +215,11 @@ read -r -p "$TEKAN"
 read -r -p "$(printf "%sBatas multi-login baru: %s" "$CC" "$C0")" N
 N=${N//$CRC/}
 if printf "%s" "$N" | grep -Eq "^[0-9]+$"; then
-printf "max_login=%s\n" "$N" > "$BASE/config"
+if grep -q "^max_login=" "$BASE/config" 2>/dev/null; then
+sed -i "s/^max_login=.*/max_login=$N/" "$BASE/config"
+else
+printf "max_login=%s\n" "$N" >> "$BASE/config"
+fi
 printf "%sBatas multi-login diubah menjadi %s.%s\n" "$CG" "$N" "$C0"
 else
 printf "%sGAGAL: Nilai tidak valid: %s (isi angka, contoh: 2).%s\n" "$CR" "$N" "$C0"
@@ -255,8 +297,14 @@ printf "%s── Pointing Domain ──%s\n" "$CC" "$C0"
 bash "$BASE/lib/domain-set.sh"
 read -r -p "$TEKAN"
 ;;
+12)
+menu_autostart
+;;
+13)
+menu_total_bw
+;;
 *)
-printf "%sGAGAL: Pilihan tidak valid: %s (pilih angka 1-11).%s\n" "$CR" "$PILIH" "$C0"
+printf "%sGAGAL: Pilihan tidak valid: %s (pilih angka 1-13).%s\n" "$CR" "$PILIH" "$C0"
 read -r -p "$TEKAN"
 ;;
 esac

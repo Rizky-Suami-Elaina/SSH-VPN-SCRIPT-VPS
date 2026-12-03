@@ -28,6 +28,9 @@ iptables -t mangle -D OUTPUT -m owner --uid-owner "$UIDN" -j MARK --set-mark "$M
 fi
 sed -i "/^$USER_NAME:/d" "$BASE/users.db"
 sed -i "/^$USER_NAME:/d" "$BASE/bw.db"
+sed -i "/^$USER_NAME:/d" "$BASE/bw-auto.db"
 rm -f "$BASE/state/viol-$USER_NAME-"*
+"$BASE/lib/bw-auto.sh" >/dev/null 2>&1 || true
+"$BASE/lib/bw-ssh-mark.sh" >/dev/null 2>&1 || true
 echo "Akun dihapus: $USER_NAME"
 exit 0

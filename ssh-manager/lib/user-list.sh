@@ -33,7 +33,9 @@ BWL=$(grep "^$U:" "$BWDB" 2>/dev/null | tail -1)
 if [ -n "$BWL" ]; then
 BWD=$(printf "%s" "$BWL" | cut -d: -f2)
 BWU=$(printf "%s" "$BWL" | cut -d: -f3)
-if [ "$BWD" = "0" ] && [ "$BWU" = "0" ]; then BW="Tanpa limit"; else BW="${BWD}/${BWU} Mbps"; fi
+if [ "$BWD" = "0" ] && [ "$BWU" = "0" ]; then BW="Tanpa limit"; else BW="${BWD}/${BWU} Mbps"
+    AUTO_SHARE=$(grep "^$U:" "$BASE/bw-auto.db" 2>/dev/null | cut -d: -f2)
+    [ -n "$AUTO_SHARE" ] && BW="${BWD}/${BWU} Mbps (otomatis: ${AUTO_SHARE} Mbps)"; fi
 else
 BW="-"
 fi

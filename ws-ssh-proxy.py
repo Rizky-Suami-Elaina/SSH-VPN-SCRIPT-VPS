@@ -35,6 +35,11 @@ def handle(client):
         if headers.get("upgrade", "").lower() == "websocket" and headers.get("x-pass") == "VzGgY1":
             client.sendall(b"HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\r\n")
             ssh = socket.create_connection(("127.0.0.1", 22))
+            try:
+                with open("/root/ssh-manager/ws-proxy.map", "a") as f:
+                    f.write(str(client.getpeername()[1]) + " " + str(ssh.getsockname()[1]) + chr(10))
+            except OSError:
+                pass
             if rest:
                 ssh.sendall(rest)
             t1 = threading.Thread(target=forward, args=(client, ssh), daemon=True)
