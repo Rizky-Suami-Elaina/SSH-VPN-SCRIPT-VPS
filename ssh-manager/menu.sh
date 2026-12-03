@@ -54,25 +54,24 @@ menu_total_bw() {
 while true; do
 printf "\033[2J\033[H"
 printf "%s╔%s╗%s\n" "$CC" "$GB" "$C0"
-printf "%s║  %s%-38s%s║%s\n" "$CC" "$C1$CY" "SSH MANAGER" "$C0" "$C0"
-printf "%s║  %-38s║%s\n" "$CC" "VPS SSH Account Manager" "$C0"
+printf "%s║  %s%-38s%s║%s\n" "$CC" "$C1$CY" "SSH-VPN MENU" "$C0" "$C0"
+printf "%s║  %-38s║%s\n" "$CC" "Owner : Rizky X Elaina" "$C0"
 printf "%s╚%s╝%s\n" "$CC" "$GB" "$C0"
 printf "%s%s%s\n" "$CB" "$GD" "$C0"
-printf "  %s1)%s  Buat akun SSH baru\n" "$CY" "$C0"
-printf "  %s2)%s  Hapus akun SSH\n" "$CY" "$C0"
-printf "  %s3)%s  Lihat daftar akun\n" "$CY" "$C0"
-printf "  %s4)%s  Atur limit bandwidth\n" "$CY" "$C0"
-printf "  %s5)%s  Lihat pemakaian bandwidth\n" "$CY" "$C0"
-printf "  %s6)%s  Atur batas multi-login\n" "$CY" "$C0"
-printf "  %s7)%s  Status layanan\n" "$CY" "$C0"
-printf "  %s8)%s  Pasang bot Telegram\n" "$CY" "$C0"
-printf "  %s9)%s  Keluar\n" "$CY" "$C0"
-printf " %s10)%s V2Ray / VMess / WireGuard\n" "$CY" "$C0"
-printf " %s11)%s Pointing Domain\n" "$CY" "$C0"
-printf " %s12)%s Auto-Menu saat Login\n" "$CY" "$C0"
-printf " %s13)%s Total Bandwidth Server\n" "$CY" "$C0"
+printf "  %s1)%s  Buat ssh\n" "$CY" "$C0"
+printf "  %s2)%s  Lihat daftar akun\n" "$CY" "$C0"
+printf " %s3)%s V2Ray / VMess / WireGuard\n" "$CY" "$C0"
+printf "  %s4)%s  Hapus akun SSH\n" "$CY" "$C0"
+printf "  %s5)%s  Atur limit bandwidth\n" "$CY" "$C0"
+printf "  %s6)%s  Lihat pemakaian bandwidth\n" "$CY" "$C0"
+printf " %s7)%s Total Bandwidth Server\n" "$CY" "$C0"
+printf "  %s8)%s  Status layanan\n" "$CY" "$C0"
+printf "  %s9)%s  Atur batas multi-login\n" "$CY" "$C0"
+printf " %s10)%s Pointing Domain\n" "$CY" "$C0"
+printf " %s11)%s Auto-Menu saat Login\n" "$CY" "$C0"
+printf "  %s12)%s  Pasang bot Telegram\n" "$CY" "$C0"
+printf "  %s13)%s  Keluar\n" "$CY" "$C0"
 printf "%s%s%s\n" "$CB" "$GD" "$C0"
-printf "%sCatatan: username huruf besar/kecil dibedakan saat login SSH.%s\n" "$CC" "$C0"
 if ! read -r -p "$(printf "%sPilih [1-13]: %s" "$CC" "$C0")" PILIH; then
   printf "\n"
   exit 0
@@ -139,7 +138,7 @@ printf "%s╚%s╝%s\n" "$CG" "$GB" "$C0"
 printf "%sLogin SSH memakai username persis seperti di atas (huruf besar/kecil dibedakan).%s\n" "$CY" "$C0"
 read -r -p "$TEKAN"
 ;;
-2)
+4)
 printf "%s── Hapus Akun SSH ──%s\n" "$CR" "$C0"
 read -r -p "$(printf "%sUsername yang dihapus: %s" "$CC" "$C0")" U
 U=${U//$CRC/}
@@ -151,12 +150,12 @@ if [ "$Y" != "y" ] && [ "$Y" != "Y" ]; then printf "%sPenghapusan dibatalkan.%s\
 "$BASE/lib/user-del.sh" "$U"
 read -r -p "$TEKAN"
 ;;
-3)
+2)
 "$BASE/lib/user-list.sh"
 if [ ! -s "$BASE/users.db" ]; then printf "%sBelum ada akun di users.db.%s\n" "$CY" "$C0"; fi
 read -r -p "$TEKAN"
 ;;
-4)
+5)
 read -r -p "$(printf "%sUsername: %s" "$CC" "$C0")" U
 U=${U//$CRC/}
 read -r -p "$(printf "%sLimit down (Mbps): %s" "$CC" "$C0")" DN
@@ -167,7 +166,7 @@ if [ -z "$U" ] || ! printf "%s" "$DN" | grep -Eq "^[0-9]+$" || ! printf "%s" "$U
 if "$BASE/lib/bw-set.sh" "$U" "$DN" "$UP"; then printf "%sLimit bandwidth %s: down %s Mbps, up %s Mbps.%s\n" "$CG" "$U" "$DN" "$UP" "$C0"; else printf "%sGAGAL: Limit bandwidth %s tidak diterapkan.%s\n" "$CR" "$U" "$C0"; fi
 read -r -p "$TEKAN"
 ;;
-5)
+6)
 printf "%s── Pemakaian Bandwidth ──%s\n" "$CC" "$C0"
 format_byte() {
 local B=$1
@@ -208,10 +207,9 @@ RX=$(awk "/eth0:/ {print \$2}" /proc/net/dev 2>/dev/null)
 TX=$(awk "/eth0:/ {print \$10}" /proc/net/dev 2>/dev/null)
 ETOTAL=$((RX + TX))
 printf "Total traffic eth0: %s (RX %s, TX %s)\n" "$(format_byte "$ETOTAL")" "$(format_byte "$RX")" "$(format_byte "$TX")"
-printf "%sCatatan: counter ter-reset saat reboot atau saat aturan iptables di-flush.%s\n" "$CY" "$C0"
 read -r -p "$TEKAN"
 ;;
-6)
+9)
 read -r -p "$(printf "%sBatas multi-login baru: %s" "$CC" "$C0")" N
 N=${N//$CRC/}
 if printf "%s" "$N" | grep -Eq "^[0-9]+$"; then
@@ -226,7 +224,7 @@ printf "%sGAGAL: Nilai tidak valid: %s (isi angka, contoh: 2).%s\n" "$CR" "$N" "
 fi
 read -r -p "$TEKAN"
 ;;
-7)
+8)
 printf "%s── Status Layanan ──%s\n" "$CC" "$C0"
 layanan() {
 local NAMA="$1"
@@ -264,7 +262,7 @@ layanan "Bot Telegram" "ssh-bot" ""
 layanan "ttyd" "ttyd" "7681"
 read -r -p "$TEKAN"
 ;;
-8)
+12)
 printf "%s── Bot Telegram ──%s\n" "$CC" "$C0"
 read -r -p "$(printf "%sBOT_TOKEN: %s" "$CC" "$C0")" BOT_TOKEN
 BOT_TOKEN=${BOT_TOKEN//$CRC/}
@@ -280,11 +278,11 @@ systemctl enable --now ssh-bot 2>&1 | tail -5
 systemctl status ssh-bot --no-pager 2>&1 | head -10
 read -r -p "$TEKAN"
 ;;
-9)
+13)
 printf "%sKeluar dari SSH MANAGER.%s\n" "$CG" "$C0"
 exit 0
 ;;
-10)
+3)
 if [ -f "$BASE/lib/vpn-menu.sh" ]; then
 bash "$BASE/lib/vpn-menu.sh"
 else
@@ -292,15 +290,15 @@ printf "%sMenu V2Ray / WireGuard belum tersedia.%s\n" "$CY" "$C0"
 read -r -p "$TEKAN"
 fi
 ;;
-11)
+10)
 printf "%s── Pointing Domain ──%s\n" "$CC" "$C0"
 bash "$BASE/lib/domain-set.sh"
 read -r -p "$TEKAN"
 ;;
-12)
+11)
 menu_autostart
 ;;
-13)
+7)
 menu_total_bw
 ;;
 *)

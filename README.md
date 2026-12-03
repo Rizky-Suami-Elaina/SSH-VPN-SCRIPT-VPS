@@ -5,9 +5,9 @@ Script SSH-VPN untuk VPS Ubuntu 24.04. Kelola akun SSH, limit bandwidth, Dropbea
 ## Fitur
 
 - Akun SSH: buat, hapus, daftar akun, masa aktif, dan batas multi-login.
-- Perbaikan opsi 6: mengatur batas multi-login kini hanya mengubah baris max_login di config, tanpa menghapus pengaturan lain (domain, autostart, total bandwidth).
+- Perbaikan batas multi-login: mengatur batas multi-login kini hanya mengubah baris max_login di config, tanpa menghapus pengaturan lain (domain, autostart, total bandwidth).
 - Limit bandwidth per akun (download/upload Mbps) memakai tc + iptables.
-- Pembagian bandwidth otomatis: total bandwidth server (TOTAL_BW_Mbps) dibagi rata ke akun tanpa limit manual, minimal 1 Mbps; akun dengan limit manual tetap memakai limitnya. Total bisa diukur otomatis dengan speedtest-cli atau diisi manual lewat menu 13.
+- Pembagian bandwidth otomatis: total bandwidth server (TOTAL_BW_Mbps) dibagi rata ke akun tanpa limit manual, minimal 1 Mbps; akun dengan limit manual tetap memakai limitnya. Total bisa diukur otomatis dengan speedtest-cli atau diisi manual lewat menu 7.
 - Pemakaian bandwidth per akun dan total traffic eth0.
 - Dropbear, Squid, OpenVPN. Limit bandwidth kini juga berlaku untuk sesi Dropbear (port 109) lewat penandaan paket per pengguna.
 - WebSocket proxy + stunnel TLS (port 443).
@@ -16,7 +16,7 @@ Script SSH-VPN untuk VPS Ubuntu 24.04. Kelola akun SSH, limit bandwidth, Dropbea
 - Pointing Domain: ganti domain, cek DNS, terbitkan sertifikat Let’s Encrypt.
 - Bot Telegram bermenu tombol untuk mengelola akun dari Telegram.
 - Status layanan dan daftar akun online.
-- Auto-menu saat login (menu 12): menu SSH Manager tampil otomatis setiap login SSH bila diaktifkan.
+- Auto-menu saat login (menu 11): menu SSH Manager tampil otomatis setiap login SSH bila diaktifkan.
 
 ## Persyaratan
 - Jangan pakai NAT vps
@@ -39,19 +39,19 @@ Jalankan menu:
 bash /root/ssh-manager/menu.sh
 
 Menu:
-1. Buat akun SSH baru
-2. Hapus akun SSH
-3. Lihat daftar akun
-4. Atur limit bandwidth
-5. Lihat pemakaian bandwidth
-6. Atur batas multi-login
-7. Status layanan
-8. Pasang bot Telegram
-9. Keluar
-10. V2Ray / VMess / WireGuard
-11. Pointing Domain
-12. Auto-Menu saat Login
-13. Total Bandwidth Server
+1. Buat ssh.
+2. Lihat daftar akun.
+3. V2Ray / VMess / WireGuard.
+4. Hapus akun SSH.
+5. Atur limit bandwidth.
+6. Lihat pemakaian bandwidth.
+7. Total Bandwidth Server.
+8. Status layanan.
+9. Atur batas multi-login.
+10. Pointing Domain.
+11. Auto-Menu saat Login.
+12. Pasang bot Telegram.
+13. Keluar.
 
 ## Layanan dan Port
  "PORT YANG WAJIB TERBUKA DI VPS MU"
@@ -72,6 +72,5 @@ Isi token bot di /root/ssh-bot/.env lalu jalankan service ssh-bot. Kirim /start 
 ## Catatan
 
 - File config, database, dan token TIDAK ikut di-push (lihat .gitignore).
-- Ganti domain lewat menu opsi 11. Sertifikat Let’s Encrypt diterbitkan otomatis bila DNS sudah mengarah ke IP VPS.
-- Counter pemakaian bandwidth ter-reset saat reboot atau saat aturan iptables di-flush.
-- Total bandwidth (TOTAL_BW_Mbps) tersimpan di config; ukur otomatis dengan speedtest-cli lewat menu 13 atau isi manual bila speedtest gagal.
+- Ganti domain lewat menu opsi 10. Sertifikat Let’s Encrypt diterbitkan otomatis bila DNS sudah mengarah ke IP VPS.
+- Total bandwidth (TOTAL_BW_Mbps) tersimpan di config; ukur otomatis dengan speedtest-cli lewat menu 7 atau isi manual bila speedtest gagal.

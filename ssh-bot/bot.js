@@ -274,7 +274,6 @@ function createBot(options) {
       tx = Number(f[8]) || 0;
     }
     out += "Total traffic eth0: " + formatByte(rx + tx) + " (RX " + formatByte(rx) + ", TX " + formatByte(tx) + ")\n";
-    out += "Catatan: counter ter-reset saat reboot atau saat aturan iptables di-flush.";
     return out;
   }
 
