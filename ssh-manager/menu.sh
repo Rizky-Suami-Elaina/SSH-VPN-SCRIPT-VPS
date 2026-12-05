@@ -70,9 +70,10 @@ printf "  %s9)%s  Atur batas multi-login\n" "$CY" "$C0"
 printf " %s10)%s Pointing Domain\n" "$CY" "$C0"
 printf " %s11)%s Auto-Menu saat Login\n" "$CY" "$C0"
 printf "  %s12)%s  Pasang bot Telegram\n" "$CY" "$C0"
-printf "  %s13)%s  Keluar\n" "$CY" "$C0"
+printf "  %s13)%s  Perbaiki Injector 443\n" "$CY" "$C0"
+printf "  %s14)%s  Keluar\n" "$CY" "$C0"
 printf "%s%s%s\n" "$CB" "$GD" "$C0"
-if ! read -r -p "$(printf "%sPilih [1-13]: %s" "$CC" "$C0")" PILIH; then
+if ! read -r -p "$(printf "%sPilih [1-14]: %s" "$CC" "$C0")" PILIH; then
   printf "\n"
   exit 0
 fi
@@ -279,6 +280,10 @@ systemctl status ssh-bot --no-pager 2>&1 | head -10
 read -r -p "$TEKAN"
 ;;
 13)
+  bash "$SBASE/lib/fix-injector.sh"
+  read -p "TEKAN"
+  ;;
+14)
 printf "%sKeluar dari SSH MANAGER.%s\n" "$CG" "$C0"
 exit 0
 ;;
@@ -302,7 +307,7 @@ menu_autostart
 menu_total_bw
 ;;
 *)
-printf "%sGAGAL: Pilihan tidak valid: %s (pilih angka 1-13).%s\n" "$CR" "$PILIH" "$C0"
+printf "%sGAGAL: Pilihan tidak valid: %s (pilih angka 1-14).%s\n" "$CR" "$PILIH" "$C0"
 read -r -p "$TEKAN"
 ;;
 esac

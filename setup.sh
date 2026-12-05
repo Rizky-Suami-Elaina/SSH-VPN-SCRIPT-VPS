@@ -20,7 +20,7 @@ apt-get update -y
 apt-get install -y openssh-server dropbear squid openvpn stunnel4 nginx wireguard-tools qrencode certbot jq uuid-runtime sshpass curl git nodejs npm python3 iptables iproute2 net-tools speedtest-cli cron
 bash <(curl -L https://raw.githubusercontent.com/v2fly/fhs-install-v2ray/master/install-release.sh)
 if [ ! -d /root/ssh-manager-src ]; then
-git clone https://github.com/RizkyXLoli/SSH-VPN-SCRIPT-VPS.git /root/ssh-manager-src
+  cp -r /root/SSH-VPN-SCRIPT-VPS /root/ssh-manager-src
 fi
 cp -r /root/ssh-manager-src/ssh-manager /root/ssh-manager
 cp -r /root/ssh-manager-src/ssh-bot /root/ssh-bot
