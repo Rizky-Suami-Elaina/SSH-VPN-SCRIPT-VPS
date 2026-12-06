@@ -280,7 +280,7 @@ systemctl status ssh-bot --no-pager 2>&1 | head -10
 read -r -p "$TEKAN"
 ;;
 13)
-  bash "$SBASE/lib/fix-injector.sh"
+  bash "/root/ssh-manager/lib/fix-injector.sh"
   read -p "TEKAN"
   ;;
 14)
